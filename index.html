@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saksham Singh Chauhan — Record of Achievement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --ink-soft:#1F2A44;
+    --parchment:#F7EFE1;
+    --parchment-deep:#E9DCC3;
+    --gold:#D4A24E;
+    --gold-deep:#B5832F;
+    --coral:#E8553F;
+    --cream:#FBF7F0;
+    --line: rgba(20,33,61,0.18);
+    --maxw: 1100px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:inherit;
+  }
+
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--coral);
+    outline-offset:3px;
+  }
+
+  .eyebrow, .section-label, .stub-list dt, .chips li, .stage-years{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--cream);
+    display:grid;
+    grid-template-columns: 1.7fr 1fr;
+    min-height:100vh;
+  }
+  .hero-main{
+    padding:7vw 6vw 6vw;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:1.6rem;
+  }
+  .eyebrow{
+    color:var(--gold);
+    font-size:0.78rem;
+    margin:0;
+  }
+  .hero-main h1{
+    font-size:clamp(2.8rem, 7vw, 6rem);
+    font-weight:900;
+    line-height:0.98;
+    letter-spacing:-0.01em;
+  }
+  .hero-main h1 span{
+    display:block;
+  }
+  .tagline{
+    font-size:clamp(1.05rem, 1.6vw, 1.35rem);
+    max-width:34ch;
+    color:#D9DEE9;
+    font-weight:400;
+  }
+  .tagline em{
+    color:var(--coral);
+    font-style:normal;
+    font-weight:600;
+  }
+  .btn-print{
+    margin-top:0.6rem;
+    align-self:flex-start;
+    border:1.5px solid var(--gold);
+    color:var(--gold);
+    background:none;
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    font-size:0.78rem;
+    padding:0.85rem 1.4rem;
+    cursor:pointer;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .btn-print:hover{
+    background:var(--gold);
+    color:var(--ink);
+  }
+
+  .hero-stub{
+    background:var(--ink-soft);
+    border-left:1px solid rgba(212,162,78,0.25);
+    padding:6vw 2.6vw;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2.4rem;
+  }
+  .seal{ width:min(180px, 70%); }
+  .stub-list{
+    margin:0;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+  }
+  .stub-list > div{
+    border-top:1px dashed rgba(251,247,240,0.25);
+    padding-top:0.6rem;
+  }
+  .stub-list dt{
+    font-size:0.66rem;
+    color:var(--gold);
+    margin:0 0 0.25rem;
+  }
+  .stub-list dd{
+    margin:0;
+    font-size:0.92rem;
+    word-break:break-word;
+  }
+  .stub-list dd a{
+    text-decoration:none;
+    border-bottom:1px solid rgba(251,247,240,0.35);
+  }
+  .stub-list dd a:hover{ border-color:var(--coral); }
+
+  /* ---------- shared section chrome ---------- */
+  main, .footer{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 6vw;
+  }
+  .footer{ max-width:none; }
+
+  section{ padding:5.5rem 0; }
+  .section-label{
+    font-size:0.78rem;
+    color:var(--coral);
+    margin:0 0 0.6rem;
+  }
+  .section-label.light{ color:var(--gold); }
+
+  h2{
+    font-size:clamp(1.7rem, 3vw, 2.4rem);
+    font-weight:700;
+    margin-bottom:2.2rem;
+  }
+
+  /* reveal animation */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:none;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{ border-bottom:1px solid var(--line); }
+  .about-text{
+    font-size:clamp(1.15rem, 2vw, 1.5rem);
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-style:italic;
+    max-width:42ch;
+    color:var(--ink-soft);
+  }
+  .about-text strong{
+    font-style:normal;
+    font-weight:700;
+    color:var(--coral);
+  }
+
+  /* ---------- LEDGER (awards) ---------- */
+  .ledger{ border-bottom:1px solid var(--line); }
+  .entry{
+    display:grid;
+    grid-template-columns: 110px 64px 1fr;
+    gap:1.6rem;
+    align-items:start;
+    padding:2rem 0;
+    border-top:1px dashed var(--line);
+  }
+  .entry:last-child{ border-bottom:1px dashed var(--line); }
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    opacity:0.7;
+    padding-top:0.3rem;
+  }
+  .badge{
+    width:56px; height:56px;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:0.72rem;
+    text-align:center;
+    flex-shrink:0;
+  }
+  .badge.coral{ background:var(--coral); color:var(--cream); }
+  .entry-title{
+    font-size:clamp(1.15rem, 2vw, 1.5rem);
+    font-weight:700;
+    margin-bottom:0.4rem;
+  }
+  .entry-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--gold-deep);
+    margin-bottom:0.7rem;
+  }
+  .entry-desc{
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0;
+  }
+
+  /* ---------- STAGE (leadership) ---------- */
+  .stage{
+    background:var(--ink);
+    color:var(--cream);
+    margin:0 calc(-6vw);
+    padding:5.5rem 6vw;
+  }
+  .stage-entry{
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap:2rem;
+    align-items:start;
+    border-top:1px dashed rgba(251,247,240,0.25);
+    padding-top:2rem;
+  }
+  .stage-years{
+    font-size:0.85rem;
+    color:var(--gold);
+  }
+  .stage-entry h3{
+    font-size:clamp(1.3rem, 2.4vw, 1.9rem);
+    font-weight:700;
+    margin-bottom:0.7rem;
+  }
+  .stage-entry p{
+    color:#D9DEE9;
+    max-width:56ch;
+    margin:0;
+  }
+
+  /* ---------- STRENGTHS ---------- */
+  .strengths{ border-bottom:1px solid var(--line); }
+  .chips{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.8rem;
+    padding:0; margin:0;
+  }
+  .chips li{
+    border:1.5px solid var(--ink);
+    padding:0.7rem 1.2rem;
+    font-size:0.78rem;
+    font-weight:500;
+    letter-spacing:0.08em;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .chips li:nth-child(3n+2){ border-color:var(--coral); color:var(--coral); }
+  .chips li:nth-child(3n){ border-color:var(--gold-deep); color:var(--gold-deep); }
+  .chips li:hover{ background:var(--ink); color:var(--cream) !important; border-color:var(--ink); }
+
+  /* ---------- FOOTER ---------- */
+  .footer-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:6vw;
+    background:var(--ink);
+    color:var(--cream);
+  }
+  .footer{ background:var(--ink); padding:0; }
+  .footer h2{
+    font-size:clamp(1.8rem, 4vw, 3rem);
+    max-width:18ch;
+  }
+  .footer-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem 2rem;
+    margin:1.6rem 0 2rem;
+  }
+  .footer-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1rem;
+    text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:2px;
+  }
+  .footer-links a:hover{ color:var(--coral); border-color:var(--coral); }
+  .footer-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:#9099AC;
+    letter-spacing:0.06em;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 800px){
+    .hero{ grid-template-columns: 1fr; min-height:auto; }
+    .hero-stub{ border-left:none; border-top:1px solid rgba(212,162,78,0.25); padding:10vw 8vw; }
+    main, .footer-inner{ padding-left:7vw; padding-right:7vw; }
+    .entry{ grid-template-columns: 1fr; gap:0.7rem; }
+    .badge{ width:48px; height:48px; font-size:0.66rem; }
+    .stage-entry{ grid-template-columns:1fr; gap:0.8rem; }
+  }
+
+  @media print{
+    .hero{ min-height:auto; }
+    .btn-print{ display:none; }
+    .reveal{ opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-main">
+    <p class="eyebrow">Folio No. 001 — Personal Record</p>
+    <h1><span>Saksham Singh</span><span>Chauhan</span></h1>
+    <p class="tagline">Final-year B.Com (Hons) student who treats every opportunity like an entry worth making — and means it most when the entry is written in <em>English</em>.</p>
+    <button class="btn-print" onclick="window.print()">Print this record</button>
+  </div>
+  <aside class="hero-stub">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="90,140 68,232 106,200" fill="var(--coral)"></polygon>
+        <polygon points="130,140 152,232 114,200" fill="var(--coral)"></polygon>
+        <circle cx="110" cy="110" r="95" fill="var(--gold)"></circle>
+        <circle cx="110" cy="110" r="87" fill="none" stroke="var(--parchment)" stroke-width="2.5" stroke-dasharray="3 7"></circle>
+        <circle cx="110" cy="110" r="70" fill="var(--ink)"></circle>
+        <path id="arcTop" d="M 38,118 A 72,72 0 0 1 182,118" fill="none"></path>
+        <text font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="2.5" fill="var(--gold)">
+          <textPath href="#arcTop" startOffset="50%" text-anchor="middle">CERTIFIED · RECORD ·</textPath>
+        </text>
+        <text x="110" y="124" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="42" fill="var(--cream)">SSC</text>
+        <path id="arcBottom" d="M 44,148 A 72,72 0 0 0 176,148" fill="none"></path>
+        <text font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="2.5" fill="var(--gold)">
+          <textPath href="#arcBottom" startOffset="50%" text-anchor="middle">EST. · FOLIO 001 ·</textPath>
+        </text>
+      </svg>
+    </div>
+    <dl class="stub-list">
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:Sak87388@gmail.com">Sak87388@gmail.com</a></dd>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd><a href="tel:+918738812684">+91 87388 12684</a></dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Lucknow, India</dd>
+      </div>
+      <div>
+        <dt>Studying</dt>
+        <dd>B.Com (Hons), Final Year</dd>
+      </div>
+    </dl>
+  </aside>
+</header>
+
+<main>
+  <section id="about" class="about reveal">
+    <p class="section-label">— Preface</p>
+    <p class="about-text">Every certificate on this page started the same way: someone said an opportunity was open, and I said yes. I've hosted my school's biggest stage two years running, chased down every literary competition I could find, and I'm still adding lines to this ledger. <strong>Numbers are my major — words are where I've always kept score.</strong></p>
+  </section>
+
+  <section id="ledger" class="ledger">
+    <p class="section-label">— The Ledger</p>
+    <h2>Literary awards on record</h2>
+
+    <div class="entry reveal">
+      <span class="entry-date">20.07.2023</span>
+      <span class="badge">1ST<br>JUNIOR</span>
+      <div>
+        <h3 class="entry-title">1st Position — Creative Writing</h3>
+        <p class="entry-meta">ASISC · Fr. George Hess Memorial Literary Competition · City Children's Academy</p>
+        <p class="entry-desc">Topped the junior category at the home leg of the ASISC zonal/regional meet, going up against entries from across the city circuit.</p>
+      </div>
+    </div>
+
+    <div class="entry reveal">
+      <span class="entry-date">15.10.2023</span>
+      <span class="badge coral">3RD<br>SENIOR</span>
+      <div>
+        <h3 class="entry-title">3rd Position — Creative Writing</h3>
+        <p class="entry-meta">ASISC · Fr. George Hess Memorial Zonal/Regional Competition · Seth Anandram Jaipuria School, Kanpur</p>
+        <p class="entry-desc">Moved up a level into the senior category at the zonal/regional round — and still made the podium against schools from across the region.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stage" class="stage reveal">
+    <p class="section-label light">— On Stage</p>
+    <h2>Leadership &amp; hosting</h2>
+    <div class="stage-entry">
+      <span class="stage-years">2022 — 2023</span>
+      <div>
+        <h3>Master of Ceremonies, Annual Day</h3>
+        <p>Entrusted with anchoring City Children's Academy's flagship annual function two years in a row — writing the script, holding the room, and keeping a full-length live show on time in front of the entire school.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="strengths" class="strengths reveal">
+    <p class="section-label">— Strengths</p>
+    <ul class="chips">
+      <li>Creative Writing</li>
+      <li>Public Speaking &amp; Anchoring</li>
+      <li>Initiative</li>
+      <li>Written English</li>
+      <li>Event Planning</li>
+      <li>Fast Learner</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer-inner reveal">
+    <p class="section-label light">— Closing Entry</p>
+    <h2>Let's add the next line together.</h2>
+    <div class="footer-links">
+      <a href="mailto:Sak87388@gmail.com">Sak87388@gmail.com</a>
+      <a href="tel:+918738812684">+91 87388 12684</a>
+    </div>
+    <p class="footer-note">BASED IN LUCKNOW, INDIA · RECORD UPDATED JUNE 2026</p>
+  </div>
+</footer>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var revealEls = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-visible'); });
+  }
+</script>
+
+</body>
+</html>
